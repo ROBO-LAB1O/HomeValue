@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="description" content="Get a house value estimate from HomeValue using a model trained on Ames home sales.">
+    <title>HomeValue — A clearer view of home value</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="HomeValue home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M4 13.2 14 5l10 8.2v9.3a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 4 22.5v-9.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M11 24v-7h6v7M2.8 13.8 14 4.5l4.1 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Home<span class="brand-accent">Value</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="region-label" id="region-label">AMES, IOWA MODEL</span>
+        <span class="local-badge"><span class="status-dot"></span> HOMEVALUE SERVICE</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- The landing view introduces the product and explains the estimate in plain language. -->
+      <section class="landing-view" id="landing-view">
+        <div class="hero page-width">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> A SMARTER STARTING POINT</p>
+            <h1>A home is more<br>than a <span>number.</span></h1>
+            <p class="hero-description">
+              Get a considered estimate for your home using its location,
+              space, condition, and features. No spreadsheets, no guesswork.
+            </p>
+            <button class="primary-button" id="start-button" type="button">
+              Estimate My Home Value <span aria-hidden="true">↗</span>
+            </button>
+            <p class="hero-footnote">A quick estimate from the HomeValue service.</p>
+          </div>
+
+          <div class="hero-art" aria-label="Illustration of a modern home">
+            <div class="art-glow"></div>
+            <div class="art-tag"><span class="status-dot"></span> YOUR NEXT CHAPTER</div>
+            <svg class="house-illustration" viewBox="0 0 560 430" fill="none" role="img" aria-hidden="true">
+              <path d="M64 348h430" stroke="#484044" stroke-width="2"/>
+              <path d="M119 203 287 79l168 124v145H119V203Z" fill="#171416" stroke="#6B5559" stroke-width="2"/>
+              <path d="M91 211 287 65l196 146" stroke="#F05252" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M165 220h86v128h-86z" fill="#211D1F" stroke="#705C60" stroke-width="2"/>
+              <path d="M179 238h58v58h-58z" fill="#2B2326" stroke="#A5686B" stroke-width="2"/>
+              <path d="M208 238v58m-29-29h58" stroke="#A5686B" stroke-width="2"/>
+              <path d="M314 181h94v167h-94z" fill="#201C1E" stroke="#705C60" stroke-width="2"/>
+              <path d="M330 199h62v67h-62z" fill="#322427" stroke="#C06A6D" stroke-width="2"/>
+              <path d="M361 199v67m-31-34h62" stroke="#C06A6D" stroke-width="2"/>
+              <path d="M326 348v-59h69v59" fill="#291D20" stroke="#A35B60" stroke-width="2"/>
+              <path d="M361 289v59" stroke="#A35B60" stroke-width="2"/>
+              <path d="M119 203h336M150 177l137-101 137 101" stroke="#332A2D" stroke-width="2"/>
+              <path d="M85 348h395" stroke="#A13D43" stroke-width="3"/>
+              <path d="M130 348v19m316-19v19" stroke="#77666A" stroke-width="2"/>
+              <circle cx="414" cy="315" r="3" fill="#F05252"/>
+              <path d="M94 348c7-23 23-38 42-38s36 15 43 38m218 0c7-26 23-42 44-42s37 16 44 42" stroke="#3B302F" stroke-width="2"/>
+              <path d="M105 348c3-16 13-27 30-27s27 11 30 27m230 0c3-18 15-30 33-30s30 12 33 30" stroke="#66514D" stroke-width="2"/>
+              <path d="M118 318v30m34-30v30m250-33v33m36-33v33" stroke="#4F4140" stroke-width="2"/>
+              <path d="M287 65v-24" stroke="#F05252" stroke-width="2"/>
+              <circle cx="287" cy="35" r="4" fill="#F05252"/>
+            </svg>
+            <div class="art-caption"><span>01</span> A clearer view of what comes next.</div>
+          </div>
+        </div>
+
+        <!-- Three steps explain the existing model's estimate process without promising a valuation. -->
+        <section class="how-section">
+          <div class="page-width">
+            <div class="section-intro">
+              <p class="eyebrow"><span class="eyebrow-line"></span> SIMPLE BY DESIGN</p>
+              <h2>Insight, without the<br><span>homework.</span></h2>
+            </div>
+            <div class="steps-grid">
+              <article class="step-card">
+                <span class="step-number">01</span>
+                <h3>Tell us about the home</h3>
+                <p>Share a few essentials like neighborhood, living area, quality, and year built.</p>
+              </article>
+              <article class="step-card">
+                <span class="step-number">02</span>
+                <h3>We look at the details</h3>
+                <p>HomeValue compares your answers with patterns learned from past home sales.</p>
+              </article>
+              <article class="step-card">
+                <span class="step-number">03</span>
+                <h3>Get a useful starting point</h3>
+                <p>See an estimated value and the home details you provided. It is an estimate, not an appraisal.</p>
+              </article>
+            </div>
+            <div class="model-note">
+              <span class="model-note-icon" aria-hidden="true">i</span>
+              <p><strong>Made for the data it knows.</strong> This model was trained on historical home sales from Ames, Iowa. Estimates are most relevant to homes in the neighborhoods listed in the form.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- The property view receives its supported fields from the saved model schema. -->
+      <section class="flow-view page-width" id="form-view" hidden>
+        <button class="text-button back-button" id="back-home" type="button">← Back to HomeValue</button>
+        <div class="flow-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR PROPERTY</p>
+          <h1>A few details.<br><span>A clearer estimate.</span></h1>
+          <p class="flow-description">Start with the essentials. Add more details if you have them; for anything left blank, the model uses its saved training-data baseline.</p>
+        </div>
+
+        <form class="property-card" id="property-form" novalidate>
+          <div class="form-section-heading">
+            <div><p class="step-label">THE ESSENTIALS</p><h2>Tell us about your home</h2></div>
+            <span class="required-note"><span>*</span> Required</span>
+          </div>
+          <div class="fields-grid" id="main-fields"></div>
+
+          <details class="advanced-section" id="advanced-section">
+            <summary>
+              <span><span class="step-label">OPTIONAL DETAILS</span><strong>Make your estimate more specific</strong></span>
+              <span class="summary-icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="advanced-intro">Only answer what you know. These choices come from the model's historical training data.</p>
+            <div class="fields-grid" id="advanced-fields"></div>
+          </details>
+
+          <div class="form-bottom">
+            <p class="privacy-note"><span class="status-dot"></span> Details are sent to HomeValue. Don't enter identifying or sensitive information.</p>
+            <button class="primary-button" id="estimate-button" type="submit">
+              <span>Predict Price</span><span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- The result view clearly presents the estimate, submitted details, and its limitations. -->
+      <section class="flow-view result-view page-width" id="result-view" hidden>
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR HOMEVALUE ESTIMATE</p>
+        <div class="estimate-card">
+          <div class="estimate-orbit" aria-hidden="true"></div>
+          <span class="estimate-label">ESTIMATED HOME VALUE</span>
+          <p class="estimate-amount" id="estimate-amount">$—</p>
+          <p class="estimate-context" id="estimate-context">A model-based estimate for the provided property details.</p>
+          <div class="estimate-rule"></div>
+          <div class="submitted-heading"><h2>Your property details</h2><span id="submitted-count"></span></div>
+          <dl class="submitted-details" id="submitted-details"></dl>
+          <div class="estimate-disclaimer">
+            <span aria-hidden="true">i</span>
+            <p>This is an estimate based on historical training data, not a guaranteed market price, appraisal, or offer. Actual values may differ.</p>
+          </div>
+          <button class="primary-button another-button" id="another-button" type="button">
+            Estimate Another Home <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- A minimal footer reinforces the estimate-only purpose of the website. -->
+    <footer class="site-footer">
+      <span class="footer-brand">Home<span class="brand-accent">Value</span></span>
+      <span>AN INFORMATIVE ESTIMATE, NOT A PROPERTY APPRAISAL</span>
+    </footer>
+  </body>
+</html>
