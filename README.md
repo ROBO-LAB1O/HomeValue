@@ -35,24 +35,24 @@ Python version selection, and a `public/` frontend. The Vercel function loads
 the existing model at instance startup; a prediction request does not retrain
 it. `server.py` remains available for local use.
 
-1. Make a **private GitHub repository** for the project and push the source
-   files. The `.gitignore` keeps CSV datasets and local prediction output out
-   of Git, while allowing the small saved model artifact to be committed. Include
-   `models/house_price_model.npz`; the deployment cannot predict without it.
-2. In Vercel, import that repository and deploy from its project root. Vercel
-   detects the FastAPI app from `requirements.txt`; the Python function's
+1. Use the existing [HomeValue GitHub repository](https://github.com/ROBO-LAB1O/HomeValue);
+   do not create a duplicate repository. The `.gitignore` keeps CSV datasets
+   and local prediction output out of Git, while allowing the saved model
+   artifact to be committed. Include `models/house_price_model.npz`; the
+   deployment cannot predict without it.
+2. In Vercel, import the existing repository and deploy from its project root.
+   Vercel detects the FastAPI app from `requirements.txt`; the Python function's
    `includeFiles` setting bundles the saved model, and `public/` serves the
    frontend assets.
 3. Open the Vercel deployment URL and test the property form. The API schema
    comes from the bundled model at `/api/schema`; estimates are returned by
    `/api/estimate`.
 
-The current workspace has not been linked to a GitHub repository or Vercel
-account, so it has not been uploaded or published. Do not commit credentials.
-The model was trained on historical Ames, Iowa sales; predictions for other
-markets may not be meaningful. The website sends the entered property details
-to the hosted service to calculate estimates. Avoid submitting personal or
-sensitive information. Estimates are not appraisals or guaranteed sale prices.
+Do not commit credentials. The model was trained on historical Ames, Iowa
+sales; predictions for other markets may not be meaningful. The website sends
+the entered property details to the hosted service to calculate estimates.
+Avoid submitting personal or sensitive information. Estimates are not
+appraisals or guaranteed sale prices.
 
 ## Batch prediction from CSV
 
