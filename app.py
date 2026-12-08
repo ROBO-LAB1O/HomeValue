@@ -5,12 +5,14 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 
 from model_utils import load_saved_model, predict_property
 from server import build_form_fields
 
 
 MODEL_PATH = Path(__file__).resolve().parent / "models" / "house_price_model.npz"
+PUBLIC_DIRECTORY = Path(__file__).resolve().parent / "public"
 CORE_REQUIRED_FIELDS = {
     "Neighborhood",
     "LotArea",
@@ -176,3 +178,10 @@ async def estimate_property(request: Request, payload: dict[str, Any]):
             if field["key"] not in cleaned_details
         ],
     }
+
+
+app.mount(
+    "/",
+    StaticFiles(directory=str(PUBLIC_DIRECTORY), html=True),
+    name="public",
+)

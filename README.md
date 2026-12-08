@@ -28,6 +28,21 @@ python server.py
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The form uses the actual
 feature and category schema stored in `models/house_price_model.npz`.
 
+## Deploy on Render
+
+1. In Render, create a **new Web Service** from the existing
+   [HomeValue GitHub repository](https://github.com/ROBO-LAB1O/HomeValue).
+   Do not replace the unrelated `atmos-weather` service.
+2. Set the build command to `pip install -r requirements.txt` and the start
+   command to `uvicorn app:app --host 0.0.0.0 --port $PORT`. Select the Free
+   instance type to avoid paid compute.
+3. Deploy from the project root. The FastAPI app serves the website from
+   `public/`, exposes `/api/schema` and `/api/estimate`, and loads the saved
+   model at startup.
+4. Open the Render URL, submit a test estimate, and confirm the property form
+   loads. Free services can spin down after inactivity, so their first request
+   after a quiet period may take longer.
+
 ## Deploy on Vercel
 
 This project includes a FastAPI entrypoint (`app.py`), Vercel configuration,
